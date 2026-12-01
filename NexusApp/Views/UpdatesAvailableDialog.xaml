@@ -1,0 +1,166 @@
+<ui:FluentWindow x:Class="NexusTools.Views.UpdatesAvailableDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Actualizaciones Disponibles"
+        Width="600"
+        Height="510"
+        MinWidth="540"
+        MinHeight="420"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResizeWithGrip"
+        ShowInTaskbar="False"
+        ExtendsContentIntoTitleBar="True"
+        WindowBackdropType="Mica"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        FontFamily="Segoe UI Variable, Segoe UI, sans-serif">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- 0. TitleBar -->
+            <RowDefinition Height="Auto"/> <!-- 1. Cabecera -->
+            <RowDefinition Height="*"/>    <!-- 2. Lista de actualizaciones -->
+            <RowDefinition Height="Auto"/> <!-- 3. Nota informativa -->
+            <RowDefinition Height="Auto"/> <!-- 4. Botones de acción -->
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="Actualizaciones Disponibles — NexusToolbox" ShowMaximize="False" ShowMinimize="False" Icon="pack://application:,,,/nexus.ico"/>
+
+        <!-- 1. Cabecera -->
+        <Grid Grid.Row="1" Margin="24,10,24,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Width="42" Height="42" CornerRadius="10"
+                    Background="#451A03" BorderBrush="#F59E0B" BorderThickness="1"
+                    Margin="0,0,14,0" VerticalAlignment="Center">
+                <ui:SymbolIcon Symbol="ArrowSyncCircle24" FontSize="24" Foreground="#FBBF24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="HeaderTitleText" Text="¡Actualizaciones encontradas en la nube!" FontSize="17.5" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                <TextBlock x:Name="HeaderSubtitleText" Text="Selecciona las herramientas que deseas descargar y actualizar en tu USB:" FontSize="12.5" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <!-- Botón Seleccionar / Deseleccionar todas -->
+            <ui:Button x:Name="ToggleSelectAllBtn" Grid.Column="2" Content="Todas" Appearance="Secondary"
+                       Height="32" Padding="10,0" FontSize="12" VerticalAlignment="Center"
+                       Click="ToggleSelectAllBtn_Click" ToolTip="Marcar o desmarcar todas las actualizaciones"/>
+        </Grid>
+
+        <!-- 2. Lista de Herramientas con Actualización -->
+        <Border Grid.Row="2" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                CornerRadius="8" Margin="24,0,24,12">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="10">
+                <ItemsControl x:Name="UpdatesItemsControl">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12,10" Margin="0,0,0,8" CornerRadius="8"
+                                    Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}"
+                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- CheckBox para elegir si actualizar esta herramienta ahora -->
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                              VerticalAlignment="Center" Margin="0,0,10,0"
+                                              Click="ItemCheckBox_Click"/>
+
+                                    <!-- Icono del programa -->
+                                    <Border Grid.Column="1" Width="36" Height="36" CornerRadius="6"
+                                            Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                            VerticalAlignment="Center" Margin="0,0,12,0">
+                                        <Image Source="{Binding DisplayIcon}" Width="26" Height="26"
+                                               RenderOptions.BitmapScalingMode="HighQuality"
+                                               VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                    </Border>
+
+                                    <!-- Nombre y Badges (Tipo + Categoría) -->
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,10,0">
+                                        <TextBlock Text="{Binding Name}" FontSize="13.5" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <WrapPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <!-- Badge Portable vs Instalador USB -->
+                                            <Border Padding="6,2" CornerRadius="4" Margin="0,0,6,0" BorderThickness="1"
+                                                    Background="{Binding TypeBadgeBackground}"
+                                                    BorderBrush="{Binding TypeBadgeBorder}">
+                                                <TextBlock Text="{Binding TypeBadgeText}" FontSize="10" FontWeight="SemiBold"
+                                                           Foreground="{Binding TypeBadgeForeground}"/>
+                                            </Border>
+
+                                            <!-- Badge de Transición de Versión -->
+                                            <Border Padding="6,2" CornerRadius="4" Background="#451A03" BorderBrush="#F59E0B" BorderThickness="1">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <ui:SymbolIcon Symbol="ArrowCircleUp24" FontSize="11" Foreground="#FBBF24" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding VersionTransitionText}" FontSize="10.5" FontWeight="SemiBold" Foreground="#FDE68A" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </WrapPanel>
+                                    </StackPanel>
+
+                                    <!-- Opción rápida para excluir permanentemente este programa -->
+                                    <CheckBox Grid.Column="3" IsChecked="{Binding IgnoreForever, Mode=TwoWay}"
+                                              Content="No volver a buscar"
+                                              FontSize="11.5"
+                                              Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                              VerticalAlignment="Center"
+                                              Click="IgnoreForeverCheckBox_Click"
+                                              ToolTip="Marca esta casilla si prefieres conservar tu versión actual y excluir este programa de futuras búsquedas de actualizaciones"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- 3. Resumen informativo -->
+        <Border Grid.Row="3" Margin="24,0,24,14" Padding="12,8" CornerRadius="6"
+                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Grid.Column="0" Symbol="Info24" FontSize="16" Foreground="{DynamicResource AccentFillColorDefaultBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="SummaryInfoText" Grid.Column="1"
+                           Text="Las herramientas portables se actualizarán en su carpeta y los instaladores reemplazarán la versión previa en tu USB."
+                           FontSize="11.5" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- 4. Botones de Acción -->
+        <Grid Grid.Row="4" Margin="24,0,24,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="SelectedCountText" Grid.Column="0" Text="2 seleccionadas para actualizar"
+                       FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       VerticalAlignment="Center"/>
+
+            <ui:Button Grid.Column="1" Content="Ahora no" Appearance="Secondary"
+                       Width="105" Height="36" Margin="0,0,10,0" Click="CancelButton_Click"/>
+
+            <ui:Button x:Name="ConfirmUpdateBtn" Grid.Column="2" Content="Descargar y Actualizar"
+                       Appearance="Primary" Width="190" Height="36"
+                       Icon="{ui:SymbolIcon CloudArrowDown24}" Click="ConfirmUpdateBtn_Click"/>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>
+

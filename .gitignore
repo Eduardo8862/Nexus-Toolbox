@@ -1,0 +1,38 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+publish_single/
+*.pdb
+*.user
+*.suo
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.tmp_extract_*/
+.cache/
+
+# Ejecutable publicado en la raíz (se genera con dotnet publish)
+/NexusTools.exe
+/NexusToolbox.exe
+
+# Borradores y salidas secundarias
+NexusApp/dist/
+NexusApp/logos_propuestas/
+
+# Archivos personales, licencias y binarios descargados en PortableApps
+PortableApps/launcher_config.json
+PortableApps/categories.json
+PortableApps/**/*.exe
+PortableApps/**/*.msi
+PortableApps/**/*.zip
+PortableApps/**/*.7z
+PortableApps/**/*.iso
+PortableApps/**/*.img
+PortableApps/**/*.txt

@@ -1,0 +1,82 @@
+<ui:FluentWindow x:Class="NexusTools.Views.AddCategoryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Gestionar Categoría"
+        Width="500"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ExtendsContentIntoTitleBar="True"
+        WindowBackdropType="Mica"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        FontFamily="Segoe UI Variable, Segoe UI, sans-serif">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- TitleBar -->
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="Gestionar Categoría" ShowMaximize="False" ShowMinimize="False" Icon="pack://application:,,,/nexus.ico"/>
+
+        <Border Grid.Row="1" Padding="24,10,24,20">
+            <StackPanel>
+                <!-- Título y descripción -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <ui:SymbolIcon x:Name="HeaderIcon" Symbol="Tag24" FontSize="22" Foreground="{DynamicResource AccentFillColorDefaultBrush}" Margin="0,0,10,0"/>
+                    <TextBlock x:Name="HeaderTitleText" Text="Crear Nueva Categoría" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <TextBlock x:Name="HeaderSubtitleText" 
+                           Text="Define el nombre y el icono de la categoría para organizar tus herramientas." 
+                           TextWrapping="Wrap" FontSize="12.5" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,16" LineHeight="18"/>
+
+                <!-- Nombre de categoría -->
+                <TextBlock Text="Nombre de la categoría:" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,6"/>
+                <ui:TextBox x:Name="CategoryNameTextBox"
+                            PlaceholderText="Ej: Navegadores, Diagnóstico, Hardware..."
+                            Height="38"
+                            FontSize="13.5"
+                            Padding="10,0"
+                            VerticalContentAlignment="Center"
+                            TextChanged="CategoryNameTextBox_TextChanged"
+                            KeyDown="CategoryNameTextBox_KeyDown"
+                            Margin="0,0,0,14"/>
+
+                <!-- Selector de Iconos Visual (Icon Picker) -->
+                <TextBlock Text="Elige un icono para la categoría:" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,6"/>
+                <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1" Padding="8" Margin="0,0,0,14">
+                    <WrapPanel x:Name="IconsWrapPanel" Orientation="Horizontal"/>
+                </Border>
+
+                <!-- Sugerencias rápidas (solo visibles al crear) -->
+                <StackPanel x:Name="SuggestionsPanel" Margin="0,0,0,16">
+                    <TextBlock Text="Sugerencias rápidas:" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Margin="0,0,0,6"/>
+                    <WrapPanel>
+                        <ui:Button Content="Navegadores" Appearance="Secondary" Margin="0,0,6,6" Padding="8,4" Click="Suggestion_Click"/>
+                        <ui:Button Content="Diagnóstico" Appearance="Secondary" Margin="0,0,6,6" Padding="8,4" Click="Suggestion_Click"/>
+                        <ui:Button Content="Hardware" Appearance="Secondary" Margin="0,0,6,6" Padding="8,4" Click="Suggestion_Click"/>
+                        <ui:Button Content="Ofimática" Appearance="Secondary" Margin="0,0,6,6" Padding="8,4" Click="Suggestion_Click"/>
+                        <ui:Button Content="Desarrollo" Appearance="Secondary" Margin="0,0,6,6" Padding="8,4" Click="Suggestion_Click"/>
+                        <ui:Button Content="Juegos" Appearance="Secondary" Margin="0,0,6,6" Padding="8,4" Click="Suggestion_Click"/>
+                    </WrapPanel>
+                </StackPanel>
+
+                <!-- Acciones -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ui:Button Grid.Column="1" Content="Cancelar" Appearance="Secondary" Width="100" Height="36" Margin="0,0,8,0" Click="CancelButton_Click"/>
+                    <ui:Button x:Name="SubmitButton" Grid.Column="2" Content="Crear Categoría" Appearance="Primary" Width="135" Height="36" Click="CreateButton_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</ui:FluentWindow>

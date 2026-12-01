@@ -1,0 +1,164 @@
+<ui:FluentWindow x:Class="NexusTools.Views.AddEditCloudPackageDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Gestionar Software en la Nube"
+        Width="560"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ExtendsContentIntoTitleBar="True"
+        WindowBackdropType="Mica"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        FontFamily="Segoe UI Variable, Segoe UI, sans-serif">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="Gestionar Software en la Nube" ShowMaximize="False" ShowMinimize="False" Icon="pack://application:,,,/nexus.ico"/>
+
+        <Border Grid.Row="1" Padding="24,10,24,20">
+            <StackPanel>
+                <!-- Encabezado con Icono y Título -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <ui:SymbolIcon x:Name="HeaderIcon" Symbol="CloudArrowDown24" FontSize="22" Foreground="{DynamicResource AccentFillColorDefaultBrush}" Margin="0,0,10,0"/>
+                    <TextBlock x:Name="HeaderTitleText" Text="Añadir Software a la Nube" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <TextBlock x:Name="HeaderSubtitleText" 
+                           Text="Configura el nombre, enlaces de descarga, categoría e icono para este programa en el catálogo." 
+                           TextWrapping="Wrap" FontSize="12.5" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,14" LineHeight="17"/>
+
+                <!-- Fila: Nombre y Categoría -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="14"/>
+                        <ColumnDefinition Width="200"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Nombre del software -->
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Nombre del programa: *" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,5"/>
+                        <ui:TextBox x:Name="NameTextBox"
+                                    PlaceholderText="Ej: VLC Media Player"
+                                    Height="36" FontSize="13" Padding="10,0"
+                                    VerticalContentAlignment="Center"
+                                    TextChanged="NameTextBox_TextChanged"/>
+                    </StackPanel>
+
+                    <!-- Categoría -->
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Categoría: *" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CategoryComboBox" IsEditable="True" Height="36" FontSize="13" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- URL de descarga directa -->
+                <TextBlock Text="URL de descarga directa (EXE / ZIP / MSI):" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,5"/>
+                <ui:TextBox x:Name="DirectUrlTextBox"
+                            PlaceholderText="https://servidor.com/descargas/instalador.exe"
+                            Height="36" FontSize="12.5" Padding="10,0"
+                            VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+                <!-- Hash SHA-256 opcional -->
+                <TextBlock Text="Firma Hash SHA-256 de integridad (opcional):" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,5"/>
+                <ui:TextBox x:Name="Sha256TextBox"
+                            PlaceholderText="Pega el hash SHA-256 oficial para verificar la descarga"
+                            Height="36" FontSize="12" Padding="10,0"
+                            VerticalContentAlignment="Center" Margin="0,0,0,4"/>
+                <TextBlock Text="ℹ️ En descarga directa (URL), si está vacío no se comparará con un hash esperado (solo formato binario). En WinGet, WinGet siempre valida su propio hash oficial de forma nativa."
+                           FontSize="11.5" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                <!-- Fila: WinGet ID y Switch de Portable -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="14"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="ID de WinGet (opcional para instalación silenciosa):" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,5"/>
+                        <ui:TextBox x:Name="WingetIdTextBox"
+                                    PlaceholderText="Ej: VideoLAN.VLC"
+                                    Height="36" FontSize="12.5" Padding="10,0"
+                                    VerticalContentAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" VerticalAlignment="Bottom" Margin="0,0,0,2">
+                        <CheckBox x:Name="IsPortableCheckBox" Content="⚡ Es aplicación portable" 
+                                  FontSize="12.5" FontWeight="Medium"
+                                  ToolTip="Si está marcado, se guardará como ejecutable/carpeta portable sin requerir setup en Windows"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Descripción -->
+                <TextBlock Text="Descripción (en español):" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,5"/>
+                <ui:TextBox x:Name="DescriptionTextBox"
+                            PlaceholderText="Breve descripción técnica de la herramienta y sus funciones..."
+                            Height="62" FontSize="12.5" Padding="10,6"
+                            TextWrapping="Wrap" AcceptsReturn="True"
+                            VerticalScrollBarVisibility="Auto" Margin="0,0,0,14"/>
+
+                <!-- Sección del Logo (Base64) -->
+                <TextBlock Text="Icono o logo del programa:" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,6"/>
+                <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" 
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" 
+                        BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,18">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Vista previa del logo (48x48) -->
+                        <Border Grid.Column="0" Width="48" Height="48" CornerRadius="8" 
+                                Background="{DynamicResource ControlFillColorDefaultBrush}" 
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                                Margin="0,0,14,0" VerticalAlignment="Center">
+                            <Grid>
+                                <ui:SymbolIcon x:Name="PreviewFallbackSymbol" Symbol="Apps24" FontSize="22" 
+                                               Foreground="{DynamicResource AccentFillColorDefaultBrush}" 
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Image x:Name="PreviewLogoImage" Width="36" Height="36" 
+                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Explicación y estado del logo -->
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="LogoStatusText" Text="Logo oficial predeterminado" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                            <TextBlock Text="Se optimiza y almacena en Base64 dentro del .json para portabilidad total." FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                        </StackPanel>
+
+                        <!-- Botones de Logo -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <ui:Button x:Name="ChangeLogoBtn" Content="Cambiar..." Appearance="Secondary" Height="34" Padding="10,0" Click="ChangeLogoBtn_Click" Icon="{ui:SymbolIcon Image24}" Margin="0,0,6,0"/>
+                            <ui:Button x:Name="ResetLogoBtn" Content="Restablecer" Appearance="Transparent" Height="34" Padding="8,0" Click="ResetLogoBtn_Click" ToolTip="Vuelve al logo original de fábrica"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Acciones Inferiores -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ui:Button Grid.Column="1" Content="Cancelar" Appearance="Secondary" Width="100" Height="36" Margin="0,0,8,0" Click="CancelButton_Click"/>
+                    <ui:Button x:Name="SaveButton" Grid.Column="2" Content="Guardar Programa" Appearance="Primary" Width="145" Height="36" Click="SaveButton_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</ui:FluentWindow>

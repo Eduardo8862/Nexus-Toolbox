@@ -1,0 +1,107 @@
+<ui:FluentWindow x:Class="NexusTools.Views.CompanionTextEditorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Editor de Licencias y Notas (.txt)"
+        Width="600"
+        Height="470"
+        MinWidth="500"
+        MinHeight="380"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResizeWithGrip"
+        ShowInTaskbar="False"
+        ExtendsContentIntoTitleBar="True"
+        WindowBackdropType="Mica"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        FontFamily="Segoe UI Variable, Segoe UI, sans-serif">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- 0. TitleBar -->
+            <RowDefinition Height="Auto"/> <!-- 1. Cabecera y ruta -->
+            <RowDefinition Height="*"/>    <!-- 2. Editor de texto -->
+            <RowDefinition Height="Auto"/> <!-- 3. Botones de acción -->
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="Editor de Licencias y Notas (.txt) — NexusToolbox" ShowMaximize="False" ShowMinimize="False" Icon="pack://application:,,,/nexus.ico"/>
+
+        <!-- 1. Cabecera -->
+        <Grid Grid.Row="1" Margin="24,10,24,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Width="40" Height="40" CornerRadius="8"
+                    Background="#172554" BorderBrush="#1E3A8A" BorderThickness="1"
+                    Margin="0,0,12,0" VerticalAlignment="Center">
+                <ui:SymbolIcon Symbol="DocumentText24" FontSize="22" Foreground="#38BDF8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0">
+                <TextBlock x:Name="ToolTitleText" Text="Licencias / Notas del Programa" FontSize="16.5" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="FilePathText" Text="PortableApps\..." FontSize="11.5" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <ui:Button Content="Cambiar .txt..." Appearance="Secondary" Height="32" Padding="10,0" FontSize="12"
+                           Icon="{ui:SymbolIcon FolderOpen24}" Click="BrowseTxtBtn_Click" Margin="0,0,6,0"
+                           ToolTip="Seleccionar otro archivo .txt existente en tu USB"/>
+                <ui:Button Content="Bloc de notas" Appearance="Secondary" Height="32" Padding="10,0" FontSize="12"
+                           Icon="{ui:SymbolIcon WindowNew24}" Click="OpenInNotepadBtn_Click"
+                           ToolTip="Abrir este archivo en el Bloc de notas de Windows"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 2. Área de edición del archivo .txt -->
+        <Border Grid.Row="2" Margin="24,0,24,12" CornerRadius="8"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <TextBox x:Name="ContentTextBox"
+                     AcceptsReturn="True"
+                     AcceptsTab="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Auto"
+                     Background="Transparent"
+                     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                     CaretBrush="{DynamicResource TextFillColorPrimaryBrush}"
+                     BorderThickness="0"
+                     Padding="14,12"
+                     FontFamily="Consolas, Cascadia Mono, Segoe UI"
+                     FontSize="13"/>
+        </Border>
+
+        <!-- 3. Botones inferiores -->
+        <Grid Grid.Row="3" Margin="24,0,24,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <ui:Button Grid.Column="0" Content="Copiar todo" Appearance="Secondary"
+                       Height="36" Padding="12,0" Icon="{ui:SymbolIcon Copy24}"
+                       Click="CopyAllBtn_Click" ToolTip="Copiar el contenido al portapapeles" Margin="0,0,8,0"/>
+
+            <ui:Button Grid.Column="1" Content="Desvincular .txt" Appearance="Secondary"
+                       Height="36" Padding="12,0" Icon="{ui:SymbolIcon Dismiss24}"
+                       Click="UnlinkTxtBtn_Click" ToolTip="Quitar este archivo para que no se abra automáticamente al iniciar el programa"/>
+
+            <TextBlock x:Name="StatusFeedbackText" Grid.Column="2" Text="Se abrirá automáticamente al frente al ejecutar el programa"
+                       FontSize="11.5" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       VerticalAlignment="Center" Margin="12,0,12,0" TextTrimming="CharacterEllipsis"/>
+
+            <ui:Button Grid.Column="3" Content="Cancelar" Appearance="Secondary"
+                       Width="100" Height="36" Margin="0,0,8,0" Click="CancelBtn_Click"/>
+
+            <ui:Button Grid.Column="4" Content="Guardar Cambios" Appearance="Primary"
+                       Width="155" Height="36" Icon="{ui:SymbolIcon Save24}" Click="SaveBtn_Click"/>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>
+
