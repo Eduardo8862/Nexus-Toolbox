@@ -7,28 +7,38 @@ En mi trabajo al formatear equipos tenia que ir carpeta por carpeta para instala
 
 ## ✨ Características Principales
 
-1. **Mi Catálogo USB (Modo Portable)**
-2. <img width="824" height="715" alt="image" src="https://github.com/user-attachments/assets/459322dc-f0d5-4d5f-9680-039a87d3ddc4" />
+### 1. Mi Catálogo USB (Modo Portable)
 
-   - **Auto-indexación inteligente**: Escanea `PortableApps\` en segundo plano, agrupa suites multiprograma (ej. NirSoft, Sysinternals), detecta arquitecturas (`x86`, `x64`, `Dual x86/x64`, `ISO/IMG`) y organiza las herramientas por categoría.
-   - **Recursos complementarios automáticos (`CompanionService`)**:
-     - **Licencias / Notas (`.txt`)**: Al ejecutar herramientas como *Driver Booster*, abre automáticamente su archivo `.txt` de licencias y lo trae al frente (`SetForegroundWindow`). Incluye un **Editor Integrado Fluent** (`Ver / Editar licencias o notas (.txt)`) accesible con clic derecho o desde el badge `📄 Licencias .txt`.
-     - **Carpetas de archivos extra**: Al ejecutar controladores como *Kyocera Universal Driver*, abre automáticamente la carpeta complementaria en el Explorador para copiar archivos adicionales de impresoras antiguas.
-   - **Motor de Actualizaciones Paralelo con Progreso en Vivo**:
-     - Comprueba nuevas versiones en paralelo (`MaxDegreeOfParallelism = 4`) consultando WinGet CLI, API REST y GitHub Releases.
-     - **Porcentaje de descarga interactivo**: Muestra el porcentaje en tiempo real en la barra inferior derecha y permite desplegar un panel flotante con el progreso individual (`0% - 100%`) de cada programa.
-     - **Exclusión por programa (`IgnoreUpdates`)**: Permite fijar la versión actual de cualquier programa (ej. *AnyDesk*) para excluirlo de futuras búsquedas de actualizaciones.
+<p align="center">
+  <img width="824" height="715" alt="Captura de Mi Catálogo USB" src="https://github.com/user-attachments/assets/459322dc-f0d5-4d5f-9680-039a87d3ddc4" />
+</p>
 
-3. **Descargas en la Nube (Tienda / WinGet)**
-4. <img width="828" height="720" alt="image" src="https://github.com/user-attachments/assets/04ab4b48-c664-4f29-a41e-96f464b752f3" />
+- **Auto-indexación inteligente**: Escanea `PortableApps\` en segundo plano, agrupa suites multiprograma (ej. NirSoft, Sysinternals), detecta arquitecturas (`x86`, `x64`, `Dual x86/x64`, `ISO/IMG`) y organiza las herramientas por categoría.
+- **Recursos complementarios automáticos (`CompanionService`)**:
+  - **Licencias / Notas (`.txt`)**: Al ejecutar herramientas como *Driver Booster*, abre automáticamente su archivo `.txt` de licencias y lo trae al frente (`SetForegroundWindow`). Incluye un **Editor Integrado Fluent** (`Ver / Editar licencias o notas (.txt)`) accesible con clic derecho o desde el badge `📄 Licencias .txt`.
+  - **Carpetas de archivos extra**: Al ejecutar controladores como *Kyocera Universal Driver*, abre automáticamente la carpeta complementaria en el Explorador para copiar archivos adicionales de impresoras antiguas.
+- **Motor de Actualizaciones Paralelo con Progreso en Vivo**:
+  - Comprueba nuevas versiones en paralelo (`MaxDegreeOfParallelism = 4`) consultando WinGet CLI, API REST y GitHub Releases.
+  - **Porcentaje de descarga interactivo**: Muestra el porcentaje en tiempo real en la barra inferior derecha y permite desplegar un panel flotante con el progreso individual (`0% - 100%`) de cada programa.
+  - **Exclusión por programa (`IgnoreUpdates`)**: Permite fijar la versión actual de cualquier programa (ej. *AnyDesk*) para excluirlo de futuras búsquedas de actualizaciones.
 
-   - **Modo `Descargar a USB`**: Descarga instaladores oficiales o paquetes portables `.zip`/`.7z` directamente dentro de `PortableApps\<Categoría>\` de forma transaccional con respaldo automático (`.bak`) ante fallos.
-   - **Modo `Instalar en esta PC`**: Instala silenciosamente las aplicaciones seleccionadas en el equipo huésped mediante `winget install --silent` (con elevación bajo demanda solo si el instalador lo requiere) o descarga directa verificada.
-   - **Descargadores Oficiales Integrados**: Incluye asistentes dedicados para descargar imágenes ISO oficiales de **Microsoft Windows 10/11** y **Microsoft Office**.
+### 2. Descargas en la Nube (Tienda / WinGet)
 
-<img width="832" height="722" alt="image" src="https://github.com/user-attachments/assets/9d714990-cbfc-4c33-8f03-db0e98af302b" />
-<img width="820" height="714" alt="image" src="https://github.com/user-attachments/assets/3cc5ea4d-61c4-466f-a8e6-b23f98fc67eb" />
+<p align="center">
+  <img width="828" height="720" alt="Captura de Descargas en la Nube" src="https://github.com/user-attachments/assets/04ab4b48-c664-4f29-a41e-96f464b752f3" />
+</p>
 
+- **Modo `Descargar a USB`**: Descarga instaladores oficiales o paquetes portables `.zip`/`.7z` directamente dentro de `PortableApps\<Categoría>\` de forma transaccional con respaldo automático (`.bak`) ante fallos.
+- **Modo `Instalar en esta PC`**: Instala silenciosamente las aplicaciones seleccionadas en el equipo huésped mediante `winget install --silent` (con elevación bajo demanda solo si el instalador lo requiere) o descarga directa verificada.
+- **Descargadores Oficiales Integrados**: Incluye asistentes dedicados para descargar imágenes ISO oficiales de **Microsoft Windows 10/11** y **Microsoft Office**.
+
+<p align="center">
+  <img width="832" height="722" alt="Captura adicional de la aplicación" src="https://github.com/user-attachments/assets/9d714990-cbfc-4c33-8f03-db0e98af302b" />
+</p>
+
+<p align="center">
+  <img width="820" height="714" alt="Captura adicional de la aplicación" src="https://github.com/user-attachments/assets/3cc5ea4d-61c4-466f-a8e6-b23f98fc67eb" />
+</p>
 
 ---
 
@@ -92,7 +102,7 @@ Para verificar que el archivo descargado no haya sido alterado, puedes comprobar
 Get-FileHash .\NexusToolbox.exe -Algorithm SHA256
 ```
 
-> **Nota sobre Windows SmartScreen:** Al ser un proyecto independiente que aún no cuenta con un certificado comercial de firma de código de pago, Windows puede mostrar la advertencia azul (*"Windows protegió su PC"*). Puedes auditar libremente el código fuente en este repositorio y, para ejecutarlo, hacer clic en **"Más información" → "Ejecutar de todas formas"**.
+> **Nota sobre Windows SmartScreen:** Al ser un proyecto independiente que aún no cuenta con un certificado comercial de firma de código de pago, Windows puede mostrar la advertencia azul (*"Windows protegió su PC"*). Puedes auditar libremente el código fuente en este repositorio y, para ejecutarlo, hacer clic en **"Más información"** → **"Ejecutar de todas formas"**.
 
 ---
 
