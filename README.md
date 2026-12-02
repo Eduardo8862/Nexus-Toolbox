@@ -10,7 +10,7 @@ En mi trabajo al formatear equipos tenia que ir carpeta por carpeta para instala
 ### 1. Mi Catálogo USB (Modo Portable)
 
 <p align="center">
-  <img width="824" height="715" alt="Captura de Mi Catálogo USB" src="https://github.com/user-attachments/assets/459322dc-f0d5-4d5f-9680-039a87d3ddc4" />
+  <img width="816" height="704" alt="image" src="https://github.com/user-attachments/assets/edf02f65-0a9e-4d69-b542-cd6c1caa00f8" />
 </p>
 
 - **Auto-indexación inteligente**: Escanea `PortableApps\` en segundo plano, agrupa suites multiprograma (ej. NirSoft, Sysinternals), detecta arquitecturas (`x86`, `x64`, `Dual x86/x64`, `ISO/IMG`) y organiza las herramientas por categoría.
@@ -25,7 +25,7 @@ En mi trabajo al formatear equipos tenia que ir carpeta por carpeta para instala
 ### 2. Descargas en la Nube (Tienda / WinGet)
 
 <p align="center">
-  <img width="828" height="720" alt="Captura de Descargas en la Nube" src="https://github.com/user-attachments/assets/04ab4b48-c664-4f29-a41e-96f464b752f3" />
+  <img width="816" height="703" alt="image" src="https://github.com/user-attachments/assets/fb9b58e7-53b1-40e5-93f8-47a90535ad53" />
 </p>
 
 - **Modo `Descargar a USB`**: Descarga instaladores oficiales o paquetes portables `.zip`/`.7z` directamente dentro de `PortableApps\<Categoría>\` de forma transaccional con respaldo automático (`.bak`) ante fallos.
@@ -33,11 +33,11 @@ En mi trabajo al formatear equipos tenia que ir carpeta por carpeta para instala
 - **Descargadores Oficiales Integrados**: Incluye asistentes dedicados para descargar imágenes ISO oficiales de **Microsoft Windows 10/11** y **Microsoft Office**.
 
 <p align="center">
-  <img width="832" height="722" alt="Captura adicional de la aplicación" src="https://github.com/user-attachments/assets/9d714990-cbfc-4c33-8f03-db0e98af302b" />
+  <img width="816" height="707" alt="image" src="https://github.com/user-attachments/assets/73102523-15d9-4b7e-8599-81da56e27b79" />
 </p>
 
 <p align="center">
-  <img width="820" height="714" alt="Captura adicional de la aplicación" src="https://github.com/user-attachments/assets/3cc5ea4d-61c4-466f-a8e6-b23f98fc67eb" />
+  <img width="818" height="704" alt="image" src="https://github.com/user-attachments/assets/da28eed1-1768-4796-945e-32f22d0e4bc6" />
 </p>
 
 ---
