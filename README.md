@@ -1,12 +1,15 @@
 # NexusToolbox v3.0 — Toolbox Portable & Cloud
 
-**NexusToolbox** es una suite de soporte técnico, mantenimiento y despliegue de software portable para Windows 10/11 construida en **C# / .NET 9 y WPF-UI (Fluent Design / Mica)**. Está diseñada para ejecutarse desde una memoria USB técnica manteniendo todas sus herramientas, licencias, instaladores e imágenes ISO organizados de forma autónoma.
+**NexusToolbox** es una suite de soporte técnico, mantenimiento y despliegue de software portable para Windows 10/11 construida en **C# / .NET 9 y WPF-UI (Fluent Design / Mica)**. Está diseñada para ejecutarse desde una memoria USB técnica manteniendo todas sus herramientas, licencias, instaladores e imágenes ISO organizados de forma autónoma. 
+En mi trabajo al formatear equipos tenia que ir carpeta por carpeta para instalar los programas requeridos, entonces se me ocurrió crear una herramienta que consolide todos los programas, tanto ejecutables .exe como herramientas .bat y herramientas tipo: irm https://get
 
 ---
 
 ## ✨ Características Principales
 
 1. **Mi Catálogo USB (Modo Portable)**
+2. <img width="824" height="715" alt="image" src="https://github.com/user-attachments/assets/459322dc-f0d5-4d5f-9680-039a87d3ddc4" />
+
    - **Auto-indexación inteligente**: Escanea `PortableApps\` en segundo plano, agrupa suites multiprograma (ej. NirSoft, Sysinternals), detecta arquitecturas (`x86`, `x64`, `Dual x86/x64`, `ISO/IMG`) y organiza las herramientas por categoría.
    - **Recursos complementarios automáticos (`CompanionService`)**:
      - **Licencias / Notas (`.txt`)**: Al ejecutar herramientas como *Driver Booster*, abre automáticamente su archivo `.txt` de licencias y lo trae al frente (`SetForegroundWindow`). Incluye un **Editor Integrado Fluent** (`Ver / Editar licencias o notas (.txt)`) accesible con clic derecho o desde el badge `📄 Licencias .txt`.
@@ -16,10 +19,16 @@
      - **Porcentaje de descarga interactivo**: Muestra el porcentaje en tiempo real en la barra inferior derecha y permite desplegar un panel flotante con el progreso individual (`0% - 100%`) de cada programa.
      - **Exclusión por programa (`IgnoreUpdates`)**: Permite fijar la versión actual de cualquier programa (ej. *AnyDesk*) para excluirlo de futuras búsquedas de actualizaciones.
 
-2. **Descargas en la Nube (Tienda / WinGet)**
+3. **Descargas en la Nube (Tienda / WinGet)**
+4. <img width="828" height="720" alt="image" src="https://github.com/user-attachments/assets/04ab4b48-c664-4f29-a41e-96f464b752f3" />
+
    - **Modo `Descargar a USB`**: Descarga instaladores oficiales o paquetes portables `.zip`/`.7z` directamente dentro de `PortableApps\<Categoría>\` de forma transaccional con respaldo automático (`.bak`) ante fallos.
    - **Modo `Instalar en esta PC`**: Instala silenciosamente las aplicaciones seleccionadas en el equipo huésped mediante `winget install --silent` (con elevación bajo demanda solo si el instalador lo requiere) o descarga directa verificada.
    - **Descargadores Oficiales Integrados**: Incluye asistentes dedicados para descargar imágenes ISO oficiales de **Microsoft Windows 10/11** y **Microsoft Office**.
+
+<img width="832" height="722" alt="image" src="https://github.com/user-attachments/assets/9d714990-cbfc-4c33-8f03-db0e98af302b" />
+<img width="820" height="714" alt="image" src="https://github.com/user-attachments/assets/3cc5ea4d-61c4-466f-a8e6-b23f98fc67eb" />
+
 
 ---
 
